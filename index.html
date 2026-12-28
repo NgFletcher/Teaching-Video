@@ -205,13 +205,40 @@
     const videoGrid = document.getElementById("videoGrid");
     const loadMoreBtn = document.getElementById("loadMoreBtn");
 
+    function parseSortKeys(video) {
+      const title = video.title || "";
+      // Extract 4-digit year (e.g. 2026). Non-dated items like Sample/Practice get 0 so they appear last.
+      const yearMatch = title.match(/\b(19|20)\d{2}\b/);
+      const year = video.year ? Number(video.year) : (yearMatch ? Number(yearMatch[0]) : 0);
+
+      // Extract question number (e.g. Q14, Q 14, Q.14). Items without one get 0.
+      const qMatch = title.match(/\bQ\.?\s*(\d+)/i);
+      const question = video.question ? Number(video.question) : (qMatch ? Number(qMatch[1]) : 0);
+
+      return { year, question };
+    }
+
     fetch("videos.json")
       .then(res => {
         if (!res.ok) throw new Error("Failed to load videos.json");
         return res.json();
       })
       .then(data => {
-        allVideos = data;
+        allVideos = data.sort((a, b) => {
+          const keyA = parseSortKeys(a);
+          const keyB = parseSortKeys(b);
+
+          // 1. Sort by year descending (2026, 2025, 2024...)
+          if (keyB.year !== keyA.year) {
+            return keyB.year - keyA.year;
+          }
+          // 2. Sort by question number descending (Q20, Q19, Q18...)
+          if (keyB.question !== keyA.question) {
+            return keyB.question - keyA.question;
+          }
+          // 3. Fallback: keep titles alphabetical if both match
+          return (a.title || "").localeCompare(b.title || "");
+        });
         updateView();
       })
       .catch(err => {
