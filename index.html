@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKDSE Maths Past Paper Video Library</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f6f8;
+      color: #1a202c;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 1150px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 1.5rem; }
+    header h1 { font-size: 1.8rem; margin-bottom: 0.35rem; }
+    header p { color: #4a5568; font-size: 0.95rem; }
+
+    .search-box {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      font-size: 1rem;
+      border: 2px solid #cbd5e0;
+      border-radius: 10px;
+      outline: none;
+      margin-bottom: 1rem;
+      transition: border-color 0.2s;
+      background: #fff;
+    }
+    .search-box:focus { border-color: #2b6cb0; }
+
+    /* 8 Category Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 0.75rem;
+    }
+    .tab-btn {
+      padding: 0.5rem 0.95rem;
+      border: 1px solid #cbd5e0;
+      background: #fff;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #2d3748;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { background: #edf2f7; }
+    .tab-btn.active {
+      background: #2b6cb0;
+      color: #fff;
+      border-color: #2b6cb0;
+    }
+    .tab-count {
+      font-size: 0.78rem;
+      opacity: 0.8;
+      margin-left: 0.3rem;
+    }
+
+    .status {
+      font-size: 0.9rem;
+      color: #4a5568;
+      margin-bottom: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      background: #000;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .video-wrapper img,
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border: 0;
+    }
+    .play-btn {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px; height: 42px;
+      background: rgba(255, 0, 0, 0.9);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .play-btn::after {
+      content: "";
+      border-style: solid;
+      border-width: 9px 0 9px 16px;
+      border-color: transparent transparent transparent #fff;
+      margin-left: 3px;
+    }
+    .card-body { padding: 0.9rem; }
+    .card-title { font-size: 0.98rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    .tag {
+      font-size: 0.78rem;
+      background: #edf2f7;
+      color: #2d3748;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+    .tag-stars {
+      color: #d69e2e;
+      letter-spacing: 0.05em;
+      font-size: 0.85rem;
+    }
+    .tag-link {
+      background: #ebf8ff;
+      color: #2b6cb0;
+      font-weight: 500;
+      border: 1px solid #bee3f8;
+      transition: background 0.15s;
+    }
+    .tag-link:hover {
+      background: #bee3f8;
+    }
+    .load-more-wrap { text-align: center; margin-top: 1.75rem; }
+    .load-more-btn {
+      padding: 0.7rem 1.8rem;
+      font-size: 0.95rem;
+      background: #2b6cb0;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .load-more-btn:hover { background: #2c5282; }
+    .empty {
+      text-align: center;
+      color: #718096;
+      grid-column: 1 / -1;
+      padding: 2.5rem 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>HKDSE Maths Past Paper Videos</h1>
+      <p>Search by year, exam, or question number (e.g. "2024 Q14", "Sample Q5")</p>
+    </header>
+
+    <input
+      type="text"
+      id="searchInput"
+      class="search-box"
+      placeholder="Search (e.g. 2024 Q14, 2016 Q20, Sample, Practice)..."
+      autocomplete="off"
+    />
+
+    <div class="tabs" id="tabBar"></div>
+    <div class="status" id="statusText"></div>
+    <div class="grid" id="videoGrid"></div>
+    <div class="load-more-wrap">
+      <button id="loadMoreBtn" class="load-more-btn" style="display:none;">Load more videos</button>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      "Paper 1",
+      "Paper 2",
+      "M1",
+      "M2",
+      "A Math",
+      "Math&Stat",
+      "Pure Math",
+      "Apl Math"
+    ];
+
+    const PAGE_SIZE = 24;
+    let allVideos = [];
+    let activeCategory = "Paper 1"; // Default tab on initial load
+    let visibleCount = PAGE_SIZE;
+
+    const searchInput = document.getElementById("searchInput");
+    const tabBar = document.getElementById("tabBar");
+    const statusText = document.getElementById("statusText");
+    const videoGrid = document.getElementById("videoGrid");
+    const loadMoreBtn = document.getElementById("loadMoreBtn");
+
+    fetch("videos.json")
+      .then(res => {
+        if (!res.ok) throw new Error("Failed to load videos.json");
+        return res.json();
+      })
+      .then(data => {
+        allVideos = data;
+        updateView();
+      })
+      .catch(err => {
+        statusText.textContent = "Could not load videos.json. Make sure it is in the same folder and opened via a web server (e.g., Live Server or GitHub Pages).";
+        console.error(err);
+      });
+
+    function getMatchingByQuery() {
+      const q = searchInput.value.toLowerCase().trim();
+      if (!q) return allVideos;
+      const terms = q.split(/\s+/);
+      return allVideos.filter(v => {
+        const text = `${v.title} ${v.category || ""} ${v.topic || ""}`.toLowerCase();
+        return terms.every(term => text.includes(term));
+      });
+    }
+
+    function renderTabs(matchedVideos) {
+      const counts = {};
+      CATEGORIES.forEach(cat => counts[cat] = 0);
+      matchedVideos.forEach(v => {
+        if (counts[v.category] !== undefined) counts[v.category]++;
+      });
+
+      tabBar.innerHTML = CATEGORIES.map(cat => `
+        <button
+          class="tab-btn ${cat === activeCategory ? "active" : ""}"
+          data-cat="${cat}"
+        >
+          ${cat}<span class="tab-count">(${counts[cat]})</span>
+        </button>
+      `).join("");
+
+      tabBar.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          visibleCount = PAGE_SIZE;
+          updateView();
+        });
+      });
+    }
+
+    function renderBadges(v) {
+      const diff = Number(v.difficulty);
+      const stars = diff >= 1 && diff <= 5
+        ? `<span class="tag tag-stars" title="Difficulty: ${diff}/5">${"★".repeat(diff)}${"☆".repeat(5 - diff)}</span>`
+        : "";
+
+      let second = "";
+      if (v.category === "Paper 2") {
+        if (v.performance) {
+          second = `<span class="tag">Candidate Performance: ${v.performance}</span>`;
+        }
+      } else {
+        if (v.solutionUrl) {
+          second = `<a class="tag tag-link" href="${v.solutionUrl}" target="_blank" rel="noopener noreferrer">Solution</a>`;
+        }
+      }
+      return stars + second;
+    }
+
+    function updateView() {
+      const matched = getMatchingByQuery();
+      renderTabs(matched);
+
+      const categoryVideos = matched.filter(v => v.category === activeCategory);
+      const toShow = categoryVideos.slice(0, visibleCount);
+
+      statusText.textContent = `Showing ${toShow.length} of ${categoryVideos.length} videos in ${activeCategory}`;
+
+      if (toShow.length === 0) {
+        videoGrid.innerHTML = `<div class="empty">No matching videos in <strong>${activeCategory}</strong>. Try checking the other tabs above.</div>`;
+        loadMoreBtn.style.display = "none";
+        return;
+      }
+
+      videoGrid.innerHTML = toShow.map(v => `
+        <div class="card">
+          <div class="video-wrapper" onclick="playVideo(this, '${v.youtubeId}', '${v.title.replace(/'/g, "\\'")}')">
+            <img src="https://img.youtube.com/vi/${v.youtubeId}/hqdefault.jpg" alt="${v.title}" loading="lazy" />
+            <div class="play-btn"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${v.title}</div>
+            <div class="tags">${renderBadges(v)}</div>
+          </div>
+        </div>
+      `).join("");
+
+      loadMoreBtn.style.display = categoryVideos.length > visibleCount ? "inline-block" : "none";
+    }
+
+    function playVideo(wrapper, id, title) {
+      wrapper.innerHTML = `
+        <iframe
+          src="https://www.youtube.com/embed/${id}?autoplay=1"
+          title="${title}"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      `;
+      wrapper.onclick = null;
+    }
+
+    searchInput.addEventListener("input", () => {
+      // Stay on the current tab while typing
+      visibleCount = PAGE_SIZE;
+      updateView();
+    });
+
+    loadMoreBtn.addEventListener("click", () => {
+      visibleCount += PAGE_SIZE;
+      updateView();
+    });
+  </script>
+</body>
+</html>
