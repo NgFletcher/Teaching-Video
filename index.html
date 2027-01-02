@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script type='text/javascript' nonce='oh0ONBrtwiISEpmwBmEEjQ==' src='https://contribution.usercontent.google.com/eax13cdabb2SSBrS5wSGIQDVBqhNsAeruyDjwMitITrH1LRABZI8ybZMUBh41rKlc2eD81i4KV8Sp-H8E2ITZM6wgpUDySSsovbu9SG0U4sXKRstB05L84qXTf7aKD6GCf1WB0A9R5CdHfNdeSZiN_y84p8VeO3aQgSMae2Ab8SWAJdPTl928EJ9OGjoBTzjNeL3nDE2ePjJwwd-M5nglkaBRTufXMf8d69sxdPLwaFQvlFqkMFPRX_hf6PD-VnyzcmpQDaW19rd1ZR14S-nGxRcpO2TkUbS776EjJOaRBdNfgSBxYa98HgP2NfMqUFbmXhtbIJTfqdVYmPXJ2ccQJubRdcMtkOuEimFB7T1hsv5QwY5N7nkdSspiStVl19cy74TdqNW74fccbvuF8yrVzPY1cPpoCvKiW_NRNoGg1o137_r7eIYh86QgaLqYJvgookaBGicj8GEkEy0famXJ7aFBYzIMMr7fQq-nk-zO40E7Xi4CkiaVCZseAdI3EEppSZJX8YehjiXWvpAmpUG56nWdB6coF8VvgyqPGIHAXLVdX1bdP-LiO5WDTL7-2Yd68BA6RyC2TuL1hDsMJe1McLcQbwZzR__d_qjer4kk5gQHyAduT64GLlCBii6lO6SqHauIb_vCpRecFFj1_JYfz2m4CPrA9AoG69O8Qt1TGKDePZel5hmPYResCKZvWLNI456kwy12MyRmO_LIA'></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HKDSE Maths Past Paper Video Library</title>
@@ -315,10 +315,12 @@
         return;
       }
 
-      videoGrid.innerHTML = toShow.map(v => `
+      videoGrid.innerHTML = toShow.map(v => {
+        const ytId = v.youtubeId && v.youtubeId.trim() ? v.youtubeId.trim() : "YriSvDKkWtw";
+        return `
         <div class="card">
-          <div class="video-wrapper" onclick="playVideo(this, '${v.youtubeId}', '${v.title.replace(/'/g, "\\'")}')">
-            <img src="https://img.youtube.com/vi/${v.youtubeId}/hqdefault.jpg" alt="${v.title}" loading="lazy" />
+          <div class="video-wrapper" onclick="playVideo(this, '${ytId}', '${v.title.replace(/'/g, "\\'")}')">
+            <img src="https://img.youtube.com/vi/${ytId}/hqdefault.jpg" alt="${v.title}" loading="lazy" />
             <div class="play-btn"></div>
           </div>
           <div class="card-body">
@@ -326,7 +328,8 @@
             <div class="tags">${renderBadges(v)}</div>
           </div>
         </div>
-      `).join("");
+      `;
+      }).join("");
 
       loadMoreBtn.style.display = categoryVideos.length > visibleCount ? "inline-block" : "none";
     }
