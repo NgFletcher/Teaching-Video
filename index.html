@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script type='text/javascript' nonce='wXXYnT6i3Kp8nyB4y1Uy1Q==' src='https://contribution.usercontent.google.com/23DyAmC1wlCaNQi0r-zfNt2BpLSCz9lMETWBV9fi4bw87xxuQ-4_boB8Slfcquu9wJQ9n2uN_Htv1SuyQHpoWJSN2NQ8ay1hrWSVoWSSaB0DX-0HorF5FZy1mcHMaAVC3oUDHa8Pce_io8iq_DJl5QH3erQhJkXUFrbyDRB43pnpIHRY-XIekKNWlTTPsxX_fNQr-iirEOQm_zFAsYx-gQZ-jI5KDATY-OQ-2lxeVGSL4uojOedkqtt4401vruhreI7_SIYGtJc3IM6a21VB_TkT0-X9WoRbL-NIy-3tzdxB9dfeeAca38_FR_sI4VHpV04G0ek9r9uYDmqexQf-ITL7oMVFpM_jlqU6gioLanQoNCB85ZOn6jqdmKJbzy3yAu9B95fDjtKuVDsP3DBiEyAQmLC4DJmo9doQohjNHhPq-F6FPOSprbmlcp8rrxSCwxudq6MiCZtIcQpNOWLmLrxPgtgwO8GfMjZJDbBXBV8qVKMBHsZXQgJXzowVfUURB5UVOhbULClvamE3tuXYd2WnALL2r_BEzuaOqHyrLKwQzA5enfQ8rR83L1hXzU3QWPTQvcMeEuvAUj3cJttofrO6DmMmSdWHZoYO-CoiWpudvoZC0W6jEzFgO3L3IQSyqKiscY2Lp0WVjs3U9TLfeEMG4wq7bAP_bHCNwx8tKsmeJbeCCK_4uMgQed_qMGrsXh6uO3bW6wmhBIn3sjAsq34AQBJh-mE'></script>
+<head><script type='text/javascript' nonce='wbscf25TU8qSVNR2RsOdiQ==' src='https://contribution.usercontent.google.com/N1yF6O4xxJLHg-3J-grKZ-60QkpQMrAtzBXxup2fsLDSEc4IcfyNvcPuvCZz1PyOn4O_RaOO4BYoAVjLPSFj1_92wXEVlo-phnxH3Zv-0qYCzHVEdVvMWyvWvWDFZdah8jl9CUFzYH8lQ5z06AWAZxAsBKolwB_pQ5PM-xA0FB3GZBpifE4lIH5pk36d-cDbGl3Z8YpepT_ohRuOt7BxSEytGvPUyg7-PDfSzN2fO7MzTwZuS6b_t_F-cX6nRNrgb9UuC3h5tWYt93NegX01x-3a9N4AQkHtddnuLv42Ol7ZywiPGEQ0zT2EIlZ833lYEewO2zWpbhRSMBk-fRQaKgAAqHmT6KFPgMXCZV8Y-7cFhPFBU2TKU4Cdbxmwqqbs32oV0iKIwefGOVubJSmHE1n8vIUR8s-xJ7X9qNQOw8fQp3lximyzaBu4ezCvzkXHmjlFN9dzE3hw1nsIlBNQQNvvZL-J877kFcUnQSfYxAwvypwdmeKtryoJM6X-ySPBwldnautUoRtuF5G4T3lqI9moWBoLCQuD9sw7lFa30CWCw8IbunFXF5mNCWnsMgyu_xZXc00XmDnWCFAXce_e9hSS2-JetYZy7lX9nfSuKLW7SK0VYK0YxdIE_qdpIgxJ_cP_pfx2PNvCrZkF1i-0UFLFi4QBvAz0QXc5hnxB4E_ql05KNiQXRVNzidHUNwJClytlATOb7gi6Dt2DLc4QlOpdSlSlIkc'></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HKDSE Maths Past Paper Video Library</title>
@@ -163,8 +163,8 @@
 <body>
   <div id="authGate" style="max-width:420px; margin:4rem auto; text-align:center; background:#fff; padding:2rem; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.08);">
     <h2>HKDSE Maths Video Library</h2>
-    <p style="margin:0.75rem 0 1.5rem; color:#4a5568;">Please sign in with your <strong>@msc.edu.hk</strong> Google account.</p>
-    <button id="loginBtn" class="load-more-btn">Continue with Google</button>
+    <p style="margin:0.75rem 0 1.5rem; color:#4a5568;">This site is built for the use of <strong>Munsang College</strong> students <strong>ONLY</strong>.</p>
+    <button id="loginBtn" class="load-more-btn">Continue with School Google Account</button>
     <p id="authError" style="color:#e53e3e; margin-top:1rem; font-size:0.9rem;"></p>
   </div>
 
@@ -401,13 +401,20 @@
       appId: "1:979913871565:web:ae78379308b049fa8fd984"
     };
 
-    const ALLOWED_DOMAIN = "@msc.edu.hk";
+    const ALLOWED_DOMAINS = [
+      "@msc.edu.hk",
+      "@stgss.edu.hk"
+    ];
+
+    const ALLOWED_EMAILS = [
+      "2027dsevideo@gmail.com",
+      "2028dsevideo@gmail.com",
+      "dsevideotest@gmail.com"
+    ];
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const provider = new GoogleAuthProvider();
-    // Hints Google to show @msc.edu.hk accounts first
-    provider.setCustomParameters({ hd: "msc.edu.hk" });
 
     const authGate = document.getElementById("authGate");
     const appContainer = document.getElementById("appContainer");
@@ -427,13 +434,17 @@
     }
 
     onAuthStateChanged(auth, async (user) => {
-      if (user && user.email && user.email.toLowerCase().endsWith(ALLOWED_DOMAIN)) {
+      const email = user && user.email ? user.email.toLowerCase() : "";
+      const isAllowed =
+        ALLOWED_DOMAINS.some(domain => email.endsWith(domain)) ||
+        ALLOWED_EMAILS.includes(email);
+      if (user && isAllowed) {
         authGate.style.display = "none";
         appContainer.style.display = "block";
       } else {
         if (user) {
           await signOut(auth);
-          authError.textContent = "Access denied. Please use an @msc.edu.hk account.";
+          authError.textContent = "Access denied. Please use an authorized account.";
         }
         authGate.style.display = "block";
         appContainer.style.display = "none";
