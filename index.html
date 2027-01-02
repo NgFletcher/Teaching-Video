@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script type='text/javascript' nonce='oh0ONBrtwiISEpmwBmEEjQ==' src='https://contribution.usercontent.google.com/eax13cdabb2SSBrS5wSGIQDVBqhNsAeruyDjwMitITrH1LRABZI8ybZMUBh41rKlc2eD81i4KV8Sp-H8E2ITZM6wgpUDySSsovbu9SG0U4sXKRstB05L84qXTf7aKD6GCf1WB0A9R5CdHfNdeSZiN_y84p8VeO3aQgSMae2Ab8SWAJdPTl928EJ9OGjoBTzjNeL3nDE2ePjJwwd-M5nglkaBRTufXMf8d69sxdPLwaFQvlFqkMFPRX_hf6PD-VnyzcmpQDaW19rd1ZR14S-nGxRcpO2TkUbS776EjJOaRBdNfgSBxYa98HgP2NfMqUFbmXhtbIJTfqdVYmPXJ2ccQJubRdcMtkOuEimFB7T1hsv5QwY5N7nkdSspiStVl19cy74TdqNW74fccbvuF8yrVzPY1cPpoCvKiW_NRNoGg1o137_r7eIYh86QgaLqYJvgookaBGicj8GEkEy0famXJ7aFBYzIMMr7fQq-nk-zO40E7Xi4CkiaVCZseAdI3EEppSZJX8YehjiXWvpAmpUG56nWdB6coF8VvgyqPGIHAXLVdX1bdP-LiO5WDTL7-2Yd68BA6RyC2TuL1hDsMJe1McLcQbwZzR__d_qjer4kk5gQHyAduT64GLlCBii6lO6SqHauIb_vCpRecFFj1_JYfz2m4CPrA9AoG69O8Qt1TGKDePZel5hmPYResCKZvWLNI456kwy12MyRmO_LIA'></script>
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HKDSE Maths Past Paper Video Library</title>
@@ -211,11 +211,28 @@
       const yearMatch = title.match(/\b(19|20)\d{2}\b/);
       const year = video.year ? Number(video.year) : (yearMatch ? Number(yearMatch[0]) : 0);
 
+      // Extract paper number (e.g. Paper 1, Paper 2, Paper I, Paper II). Items without one get 0.
+      let paper = 0;
+      if (video.paper) {
+        const pStr = String(video.paper).trim().toUpperCase();
+        if (pStr === "II" || pStr === "2") paper = 2;
+        else if (pStr === "I" || pStr === "1") paper = 1;
+        else paper = Number(pStr) || 0;
+      } else {
+        const paperMatch = title.match(/\bPaper\s*(II|I|\d+)\b/i);
+        if (paperMatch) {
+          const val = paperMatch[1].toUpperCase();
+          if (val === "II") paper = 2;
+          else if (val === "I") paper = 1;
+          else paper = Number(val) || 0;
+        }
+      }
+
       // Extract question number (e.g. Q14, Q 14, Q.14). Items without one get 0.
       const qMatch = title.match(/\bQ\.?\s*(\d+)/i);
       const question = video.question ? Number(video.question) : (qMatch ? Number(qMatch[1]) : 0);
 
-      return { year, question };
+      return { year, paper, question };
     }
 
     fetch("videos.json")
@@ -232,11 +249,15 @@
           if (keyB.year !== keyA.year) {
             return keyB.year - keyA.year;
           }
-          // 2. Sort by question number descending (Q20, Q19, Q18...)
+          // 2. Sort by paper descending (Paper 2 / II before Paper 1 / I)
+          if (keyB.paper !== keyA.paper) {
+            return keyB.paper - keyA.paper;
+          }
+          // 3. Sort by question number descending (Q20, Q19, Q18...)
           if (keyB.question !== keyA.question) {
             return keyB.question - keyA.question;
           }
-          // 3. Fallback: keep titles alphabetical if both match
+          // 4. Fallback: keep titles alphabetical if all match
           return (a.title || "").localeCompare(b.title || "");
         });
         updateView();
